@@ -1,0 +1,38 @@
+import { Suspense } from "react";
+import { isAdminAuthenticated } from "@/lib/auth";
+import TestToolsPanel from "@/components/TestToolsPanel";
+
+export const metadata = {
+  title: "Test tools — Prowider",
+};
+
+async function TestToolsAuthGate() {
+  const authenticated = await isAdminAuthenticated();
+  return <TestToolsPanel initialAuthenticated={authenticated} />;
+}
+
+export default function TestToolsPage() {
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold tracking-tight text-[#14213D]">
+          Admin test tools
+        </h1>
+        <p className="mt-1 text-sm text-[#4A5568]">
+          Protected dispatch panel for parallel lead generation, payment
+          webhooks, provider controls, and recovery retries.
+        </p>
+      </div>
+
+      <Suspense
+        fallback={
+          <div className="rounded-xl border border-[#D5DCE6] bg-white p-8 text-center text-sm text-[#4A5568]">
+            Checking admin session...
+          </div>
+        }
+      >
+        <TestToolsAuthGate />
+      </Suspense>
+    </main>
+  );
+}

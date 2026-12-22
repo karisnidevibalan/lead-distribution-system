@@ -34,10 +34,11 @@ function parseProviderPages(rawPages, defaultPage) {
  * received leads filtered by search text and service code.
  */
 export async function GET(request) {
+  const { searchParams } = new URL(request.url);
+
   try {
     await dbConnect();
 
-    const { searchParams } = new URL(request.url);
     const search = (searchParams.get("search") || "").trim();
     const serviceFilter = (searchParams.get("service") || "ALL").trim().toUpperCase();
     const defaultPage = Math.max(
