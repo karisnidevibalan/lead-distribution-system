@@ -416,6 +416,7 @@ export default function TestToolsPanel({ initialAuthenticated }) {
             id="admin-password"
             label="Admin password"
             required
+            hint="Password: admin@123"
             error={authError}
           >
             <input
