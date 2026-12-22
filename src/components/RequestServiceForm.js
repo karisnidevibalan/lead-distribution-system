@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { leadInputSchema, SERVICE_OPTIONS } from "@/lib/validation";
+import Button from "@/components/ui/Button";
+import Field, { getControlClassName } from "@/components/ui/Field";
+import Notice from "@/components/ui/Notice";
+import StatusLabel from "@/components/ui/StatusLabel";
 
 const INITIAL_FORM = {
   customerName: "",
@@ -11,12 +15,21 @@ const INITIAL_FORM = {
   description: "",
 };
 
+const SERVICE_DESCRIPTIONS = {
+  S1: "Standard service tier 1",
+  S2: "Standard service tier 2",
+  S3: "Cross-provider priority tier 3",
+};
+
 export default function RequestServiceForm() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
   const [result, setResult] = useState(null);
+
+  // Synchronous lock prevents accidental double-submission before React re-renders.
+  const submitLockRef = useRef(false);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -32,6 +45,8 @@ export default function RequestServiceForm() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (submitLockRef.current) return;
+
     setServerError("");
     setResult(null);
 
@@ -48,6 +63,7 @@ export default function RequestServiceForm() {
       return;
     }
 
+    submitLockRef.current = true;
     setFieldErrors({});
     setSubmitting(true);
 
@@ -64,242 +80,220 @@ export default function RequestServiceForm() {
         if (data.fieldErrors) {
           setFieldErrors(data.fieldErrors);
         }
-        setServerError(data.error || "Failed to submit enquiry.");
+        setServerError(data.error || "Could not submit your request.");
         return;
       }
 
       setResult(data);
       setForm(INITIAL_FORM);
     } catch {
-      setServerError("Network error while submitting enquiry. Please try again.");
+      setServerError("Network error while submitting request. Please try again.");
     } finally {
+      submitLockRef.current = false;
       setSubmitting(false);
     }
   }
+
+  const isAllocated = result?.lead?.status === "ALLOCATED";
 
   return (
     <div className="space-y-6">
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm space-y-5"
+        className="space-y-5 rounded-xl border border-[#D5DCE6] bg-white p-5 sm:p-6"
       >
-        <div>
-          <label
-            htmlFor="customerName"
-            className="block text-sm font-medium text-zinc-800"
-          >
-            Customer Name
-          </label>
+        <Field
+          id="customerName"
+          label="Customer name"
+          required
+          error={fieldErrors.customerName}
+        >
           <input
             id="customerName"
             name="customerName"
             type="text"
+            autoComplete="name"
             value={form.customerName}
             onChange={handleChange}
-            placeholder="e.g., Aarav Sharma"
-            className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-900 focus:outline-none"
+            aria-invalid={Boolean(fieldErrors.customerName)}
+            aria-describedby={
+              fieldErrors.customerName ? "customerName-error" : undefined
+            }
+            placeholder="Aarav Sharma"
+            className={getControlClassName(Boolean(fieldErrors.customerName))}
           />
-          {fieldErrors.customerName && (
-            <p className="mt-1 text-xs text-red-600">
-              {fieldErrors.customerName}
-            </p>
-          )}
-        </div>
+        </Field>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="mobile"
-              className="block text-sm font-medium text-zinc-800"
-            >
-              Mobile Number
-            </label>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field
+            id="mobile"
+            label="Mobile number"
+            required
+            hint="10 digits; +91 or leading 0 accepted"
+            error={fieldErrors.mobile}
+          >
             <input
               id="mobile"
               name="mobile"
               type="tel"
+              inputMode="tel"
+              autoComplete="tel"
               value={form.mobile}
               onChange={handleChange}
-              placeholder="10-digit mobile (e.g., 9876543210)"
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-900 focus:outline-none"
+              aria-invalid={Boolean(fieldErrors.mobile)}
+              aria-describedby={fieldErrors.mobile ? "mobile-error" : undefined}
+              placeholder="9876543210"
+              className={getControlClassName(Boolean(fieldErrors.mobile))}
             />
-            {fieldErrors.mobile && (
-              <p className="mt-1 text-xs text-red-600">{fieldErrors.mobile}</p>
-            )}
-          </div>
+          </Field>
 
-          <div>
-            <label
-              htmlFor="city"
-              className="block text-sm font-medium text-zinc-800"
-            >
-              City
-            </label>
+          <Field
+            id="city"
+            label="City"
+            required
+            error={fieldErrors.city}
+          >
             <input
               id="city"
               name="city"
               type="text"
+              autoComplete="address-level2"
               value={form.city}
               onChange={handleChange}
-              placeholder="e.g., Bengaluru"
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-900 focus:outline-none"
+              aria-invalid={Boolean(fieldErrors.city)}
+              aria-describedby={fieldErrors.city ? "city-error" : undefined}
+              placeholder="Bengaluru"
+              className={getControlClassName(Boolean(fieldErrors.city))}
             />
-            {fieldErrors.city && (
-              <p className="mt-1 text-xs text-red-600">{fieldErrors.city}</p>
+          </Field>
+        </div>
+
+        <fieldset
+          aria-invalid={Boolean(fieldErrors.serviceCode)}
+          aria-describedby={
+            fieldErrors.serviceCode ? "serviceCode-error" : undefined
+          }
+          className="space-y-2"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <legend className="text-sm font-medium text-[#14213D]">
+              Service type
+              <span className="ml-1 text-[#B42318]" aria-hidden="true">
+                *
+              </span>
+            </legend>
+            {fieldErrors.serviceCode && (
+              <p
+                id="serviceCode-error"
+                role="alert"
+                className="text-xs font-medium text-[#B42318]"
+              >
+                {fieldErrors.serviceCode}
+              </p>
             )}
           </div>
-        </div>
 
-        <div>
-          <label
-            htmlFor="serviceCode"
-            className="block text-sm font-medium text-zinc-800"
-          >
-            Service Type
-          </label>
-          <select
-            id="serviceCode"
-            name="serviceCode"
-            value={form.serviceCode}
-            onChange={handleChange}
-            className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-zinc-900 focus:outline-none"
-          >
-            <option value="">Select a service...</option>
-            {SERVICE_OPTIONS.map((opt) => (
-              <option key={opt.code} value={opt.code}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-          {fieldErrors.serviceCode && (
-            <p className="mt-1 text-xs text-red-600">
-              {fieldErrors.serviceCode}
-            </p>
-          )}
-        </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {SERVICE_OPTIONS.map((opt) => {
+              const selected = form.serviceCode === opt.code;
+              return (
+                <label
+                  key={opt.code}
+                  htmlFor={`service-${opt.code}`}
+                  className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#2747D9] ${
+                    selected
+                      ? "border-[#2747D9] bg-[#EFF3FE]"
+                      : fieldErrors.serviceCode
+                        ? "border-[#B42318] bg-white hover:bg-[#F8FAFC]"
+                        : "border-[#D5DCE6] bg-white hover:border-[#9AA6B8] hover:bg-[#F8FAFC]"
+                  }`}
+                >
+                  <input
+                    id={`service-${opt.code}`}
+                    type="radio"
+                    name="serviceCode"
+                    value={opt.code}
+                    checked={selected}
+                    onChange={handleChange}
+                    className="mt-0.5 h-4 w-4 accent-[#2747D9]"
+                  />
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-[#14213D]">
+                      {opt.label}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-[#4A5568]">
+                      {SERVICE_DESCRIPTIONS[opt.code]}
+                    </span>
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
 
-        <div>
-          <label
-            htmlFor="description"
-            className="block text-sm font-medium text-zinc-800"
-          >
-            Description of the Requirement
-          </label>
+        <Field
+          id="description"
+          label="Requirement description"
+          required
+          error={fieldErrors.description}
+        >
           <textarea
             id="description"
             name="description"
             rows={4}
             value={form.description}
             onChange={handleChange}
-            placeholder="Describe what you need help with..."
-            className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-900 focus:outline-none"
+            aria-invalid={Boolean(fieldErrors.description)}
+            aria-describedby={
+              fieldErrors.description ? "description-error" : undefined
+            }
+            placeholder="Describe the work, timeline, or location details..."
+            className={getControlClassName(Boolean(fieldErrors.description))}
           />
-          {fieldErrors.description && (
-            <p className="mt-1 text-xs text-red-600">
-              {fieldErrors.description}
-            </p>
-          )}
-        </div>
+        </Field>
 
-        <button
+        <Button
           type="submit"
-          disabled={submitting}
-          className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60"
+          size="lg"
+          loading={submitting}
+          className="w-full"
         >
-          {submitting ? "Submitting & Allocating..." : "Submit Enquiry"}
-        </button>
+          {submitting ? "Submitting request..." : "Submit request"}
+        </Button>
       </form>
 
       {serverError && (
-        <div
-          role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
-        >
-          <p className="font-semibold">Enquiry Rejected</p>
-          <p className="mt-1">{serverError}</p>
-        </div>
+        <Notice tone="error" title="Request could not be submitted">
+          <p>{serverError}</p>
+        </Notice>
       )}
 
-      {result && result.lead && (
-        <div
-          className={`rounded-xl border p-5 text-sm ${
-            result.lead.status === "ALLOCATED"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-950"
-              : "border-amber-200 bg-amber-50 text-amber-950"
-          }`}
+      {result?.lead && (
+        <Notice
+          tone={isAllocated ? "success" : "warning"}
+          title={
+            isAllocated
+              ? "Request sent to three providers"
+              : "Request saved and waiting for assignment"
+          }
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-semibold">
-              {result.lead.status === "ALLOCATED"
-                ? "Enquiry Saved & Allocated to 3 Providers"
-                : "Enquiry Saved — Pending Allocation"}
-            </h2>
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                result.lead.status === "ALLOCATED"
-                  ? "bg-emerald-200 text-emerald-900"
-                  : "bg-amber-200 text-amber-900"
-              }`}
-            >
-              {result.lead.status}
-            </span>
-          </div>
-
-          <p className="mt-2 text-xs opacity-80">
-            Lead ID: <span className="font-mono">{result.lead.id}</span> ·
-            Mobile: <span className="font-mono">{result.lead.mobile}</span> ·
-            Service: {result.lead.serviceName}
-          </p>
-
-          {result.lead.status === "PENDING" && result.lead.pendingReason && (
-            <p className="mt-3 rounded-lg bg-white/70 p-3 text-xs font-medium text-amber-900">
-              Pending reason: {result.lead.pendingReason}
+          <div className="mt-1 space-y-2">
+            <StatusLabel
+              tone={isAllocated ? "success" : "warning"}
+              label={isAllocated ? "Sent to 3 providers" : "Waiting"}
+            />
+            <p>
+              {isAllocated
+                ? "Your enquiry has been matched and delivered to three eligible service providers."
+                : "Your enquiry has been saved in our queue and will be assigned as soon as provider capacity becomes available."}
             </p>
-          )}
-
-          {result.assignedProviders && result.assignedProviders.length > 0 && (
-            <div className="mt-4 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider opacity-75">
-                Assigned Providers ({result.assignedProviders.length})
-              </p>
-              <div className="grid gap-2 sm:grid-cols-3">
-                {result.assignedProviders.map((prov) => {
-                  const notif = result.notifications?.find(
-                    (n) => n.providerId === prov.id
-                  );
-                  return (
-                    <div
-                      key={prov.id}
-                      className="rounded-lg border border-emerald-200 bg-white p-3 text-xs"
-                    >
-                      <p className="font-semibold text-zinc-900">
-                        {prov.name} ({prov.code})
-                      </p>
-                      <p className="mt-0.5 text-zinc-600">
-                        Quota: {prov.usedQuota}/{prov.monthlyQuota}
-                      </p>
-                      {notif && (
-                        <p className="mt-1">
-                          Email:{" "}
-                          <span
-                            className={`font-semibold ${
-                              notif.status === "SENT"
-                                ? "text-emerald-700"
-                                : "text-red-600"
-                            }`}
-                          >
-                            {notif.status}
-                          </span>
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </div>
+            <p className="tabular font-mono text-[11px] text-[#4A5568]">
+              Reference: {result.lead.id} · Mobile: {result.lead.mobile} ·{" "}
+              {result.lead.serviceName}
+            </p>
+          </div>
+        </Notice>
       )}
     </div>
   );
