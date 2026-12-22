@@ -10,6 +10,7 @@ import {
   Payment,
   Provider,
   Service,
+  WebhookEvent,
   WebhookLog,
 } from "@/models/index";
 
@@ -56,6 +57,21 @@ export async function GET() {
             .lean()
         : [];
     const notifLeadById = new Map(notifLeads.map((l) => [String(l._id), l]));
+
+    const paymentIds = recentPayments.map((p) => p._id);
+    const webhookEventsForPayments =
+      paymentIds.length > 0
+        ? await WebhookEvent.find({ paymentId: { $in: paymentIds } })
+            .sort({ processedAt: 1 })
+            .lean()
+        : [];
+    const eventByPaymentId = new Map();
+    for (const evt of webhookEventsForPayments) {
+      const key = String(evt.paymentId);
+      if (!eventByPaymentId.has(key)) {
+        eventByPaymentId.set(key, evt);
+      }
+    }
 
     const currentPeriod = getCurrentISTPeriod();
 
@@ -109,12 +125,15 @@ export async function GET() {
         }),
         recentPayments: recentPayments.map((pay) => {
           const prov = providerById.get(String(pay.providerId));
+          const evt = eventByPaymentId.get(String(pay._id));
           return {
             id: String(pay._id),
             providerCode: prov?.code || "-",
             providerName: prov?.name || "-",
             amount: pay.amount,
             status: pay.status,
+            eventId: evt?.eventId || null,
+            eventType: evt?.eventType || null,
             createdAt: pay.createdAt,
           };
         }),

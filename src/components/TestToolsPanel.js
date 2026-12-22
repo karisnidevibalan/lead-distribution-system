@@ -244,20 +244,30 @@ export default function TestToolsPanel({ initialAuthenticated }) {
   }
 
   async function handleWebhookDispatch(mode) {
-    if (mode === "duplicate" && !lastWebhookEvent) {
+    const selectedPay = recentPayments.find((p) => p.id === selectedPaymentId);
+    const duplicateTarget =
+      selectedPay && selectedPay.status !== "PENDING" && selectedPay.eventId
+        ? {
+            eventId: selectedPay.eventId,
+            paymentId: selectedPay.id,
+            eventType: selectedPay.eventType || "payment.succeeded",
+          }
+        : lastWebhookEvent;
+
+    if (mode === "duplicate" && !duplicateTarget) {
       appendLog(
         "Webhooks",
         "Trigger duplicate webhook",
         "warning",
         "No prior event",
-        "Run a successful or failed webhook first so we have an eventId to replay."
+        "Select a processed payment or run a webhook first so we have an eventId to replay."
       );
       return;
     }
 
     const targetPaymentId =
       mode === "duplicate"
-        ? lastWebhookEvent.paymentId
+        ? duplicateTarget.paymentId
         : selectedPaymentId ||
           (mode === "invalid_signature" ? "000000000000000000000000" : "");
     if (!targetPaymentId) {
@@ -278,8 +288,8 @@ export default function TestToolsPanel({ initialAuthenticated }) {
         paymentId: targetPaymentId,
         ...(mode === "duplicate"
           ? {
-              eventId: lastWebhookEvent.eventId,
-              eventType: lastWebhookEvent.eventType,
+              eventId: duplicateTarget.eventId,
+              eventType: duplicateTarget.eventType,
             }
           : {}),
       };
@@ -432,6 +442,17 @@ export default function TestToolsPanel({ initialAuthenticated }) {
   const failedNotifications = state?.failedNotifications || [];
   const recentPayments = state?.recentPayments || [];
   const recentWebhookLogs = state?.recentWebhookLogs || [];
+  const selectedPayment = recentPayments.find((p) => p.id === selectedPaymentId);
+  const duplicateTarget =
+    selectedPayment &&
+    selectedPayment.status !== "PENDING" &&
+    selectedPayment.eventId
+      ? {
+          eventId: selectedPayment.eventId,
+          paymentId: selectedPayment.id,
+          eventType: selectedPayment.eventType || "payment.succeeded",
+        }
+      : lastWebhookEvent;
 
   const logColumns = [
     {
@@ -681,7 +702,7 @@ export default function TestToolsPanel({ initialAuthenticated }) {
             <Button
               variant="secondary"
               loading={busyKey === "wh-duplicate"}
-              disabled={Boolean(busyKey) || !lastWebhookEvent}
+              disabled={Boolean(busyKey) || !duplicateTarget}
               onClick={() => handleWebhookDispatch("duplicate")}
             >
               Trigger duplicate webhook
@@ -696,11 +717,11 @@ export default function TestToolsPanel({ initialAuthenticated }) {
             </Button>
           </div>
 
-          {lastWebhookEvent && (
+          {duplicateTarget && (
             <p className="font-mono text-xs text-[#4B5563]">
-              Last event ready for duplicate replay:{" "}
+              Event ready for duplicate replay:{" "}
               <strong className="text-[#111827]">
-                {lastWebhookEvent.eventId}
+                {duplicateTarget.eventId}
               </strong>
             </p>
           )}
@@ -883,6 +904,16 @@ export default function TestToolsPanel({ initialAuthenticated }) {
                   <StatusLabel
                     tone={prov.isActive ? "success" : "error"}
                     label={prov.isActive ? "Active" : "Inactive"}
+                  />
+                  <StatusLabel
+                    tone={
+                      prov.subscriptionStatus === "ACTIVE" ? "info" : "neutral"
+                    }
+                    label={`Subscription: ${
+                      prov.subscriptionStatus === "ACTIVE"
+                        ? "Active"
+                        : "Inactive"
+                    }`}
                   />
                   <span className="tabular text-xs text-[#4B5563]">
                     Lifetime: {prov.totalLeadsReceived}

@@ -108,6 +108,12 @@ function ProviderSection({
               tone={prov.isActive ? "success" : "error"}
               label={prov.isActive ? "Active" : "Inactive"}
             />
+            <StatusLabel
+              tone={prov.subscriptionStatus === "ACTIVE" ? "info" : "neutral"}
+              label={`Subscription: ${
+                prov.subscriptionStatus === "ACTIVE" ? "Active" : "Inactive"
+              }`}
+            />
           </div>
 
           <p className="text-xs text-[#4B5563]">
@@ -541,6 +547,21 @@ export default function ProviderDashboard() {
 
                     <p className="text-xs text-[#4B5563]">
                       {prov.servicesOffered.map((s) => s.name).join(", ")}
+                    </p>
+
+                    <p className="text-xs font-medium text-[#111827]">
+                      Subscription:{" "}
+                      <span
+                        className={
+                          prov.subscriptionStatus === "ACTIVE"
+                            ? "text-[#059669]"
+                            : "text-[#4B5563]"
+                        }
+                      >
+                        {prov.subscriptionStatus === "ACTIVE"
+                          ? "Active"
+                          : "Inactive"}
+                      </span>
                     </p>
 
                     <QuotaSlots
