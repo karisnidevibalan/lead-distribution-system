@@ -2,13 +2,13 @@
 
 const VARIANT_CLASSES = {
   primary:
-    "bg-[#14B8A6] text-[#0F172A] border border-[#14B8A6] hover:bg-[#2DD4BF] disabled:bg-[#134E4A] disabled:text-[#94A3B8] disabled:border-[#134E4A]",
+    "bg-[#059669] text-white border border-[#059669] hover:bg-[#047857] disabled:bg-[#6EE7B7] disabled:border-[#6EE7B7]",
   secondary:
-    "bg-[#1E293B] text-[#F8FAFC] border border-[#475569] hover:bg-[#334155] disabled:text-[#64748B] disabled:bg-[#0F172A]",
+    "bg-white text-[#111827] border border-[#D1D5DB] hover:bg-[#F9FAFB] disabled:text-[#9CA3AF] disabled:bg-[#F9FAFB]",
   danger:
-    "bg-[#DC2626] text-white border border-[#DC2626] hover:bg-[#B91C1C] disabled:bg-[#7F1D1D] disabled:border-[#7F1D1D]",
+    "bg-[#B42318] text-white border border-[#B42318] hover:bg-[#931C13] disabled:bg-[#DF9B96] disabled:border-[#DF9B96]",
   ghost:
-    "bg-transparent text-[#CBD5E1] border border-transparent hover:bg-[#1E293B] hover:text-[#F8FAFC] disabled:text-[#64748B]",
+    "bg-transparent text-[#4B5563] border border-transparent hover:bg-[#F9FAFB] hover:text-[#111827] disabled:text-[#9CA3AF]",
 };
 
 const SIZE_CLASSES = {
@@ -34,7 +34,7 @@ export default function Button({
       type={type}
       disabled={isDisabled}
       aria-busy={loading || undefined}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14B8A6] disabled:cursor-not-allowed ${
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669] disabled:cursor-not-allowed ${
         VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary
       } ${SIZE_CLASSES[size] || SIZE_CLASSES.md} ${className}`}
       {...rest}

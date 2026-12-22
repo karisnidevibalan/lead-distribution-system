@@ -3,21 +3,21 @@
 @theme inline {
   --font-sans: var(--font-public-sans), system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-schibsted-grotesk), system-ui, -apple-system, sans-serif;
-  --color-ink: #f8fafc;
-  --color-body: #cbd5e1;
-  --color-canvas: #020617;
-  --color-surface: #0f172a;
-  --color-input: #1e293b;
-  --color-action: #14b8a6;
-  --color-success: #34d399;
-  --color-waiting: #fbbf24;
-  --color-error: #f87171;
-  --color-border: #1e293b;
+  --color-ink: #111827;
+  --color-body: #4b5563;
+  --color-canvas: #eef1f5;
+  --color-surface: #ffffff;
+  --color-input: #f9fafb;
+  --color-action: #059669;
+  --color-success: #059669;
+  --color-waiting: #a15c00;
+  --color-error: #b42318;
+  --color-border: #d1d5db;
 }
 
 :root {
-  --background: #020617;
-  --foreground: #f8fafc;
+  --background: #eef1f5;
+  --foreground: #111827;
 }
 
 body {
@@ -31,7 +31,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading);
-  color: #f8fafc;
+  color: #111827;
 }
 
 .tabular {

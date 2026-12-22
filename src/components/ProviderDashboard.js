@@ -44,7 +44,7 @@ function ProviderSection({
         label: "Customer",
         render: (lead) => (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-[#F8FAFC]">
+            <span className="font-semibold text-[#111827]">
               {lead.customerName}
             </span>
             {newLeadIds.has(lead.assignmentId) && (
@@ -67,7 +67,7 @@ function ProviderSection({
         key: "serviceName",
         label: "Service type",
         render: (lead) => (
-          <span className="inline-block rounded border border-[#475569] bg-[#1E293B] px-2 py-0.5 text-xs font-medium text-[#F8FAFC] whitespace-nowrap">
+          <span className="inline-block rounded border border-[#D1D5DB] bg-[#F9FAFB] px-2 py-0.5 text-xs font-medium text-[#111827] whitespace-nowrap">
             {lead.serviceName}
           </span>
         ),
@@ -75,12 +75,12 @@ function ProviderSection({
       {
         key: "description",
         label: "Description",
-        cellClassName: "max-w-xs text-[#CBD5E1]",
+        cellClassName: "max-w-xs text-[#4B5563]",
       },
       {
         key: "receivedAt",
         label: "Date received",
-        cellClassName: "tabular whitespace-nowrap text-[#CBD5E1]",
+        cellClassName: "tabular whitespace-nowrap text-[#4B5563]",
         render: (lead) => formatDateTime(lead.receivedAt),
       },
     ],
@@ -90,18 +90,18 @@ function ProviderSection({
   return (
     <section
       aria-labelledby={`provider-heading-${prov.code}`}
-      className="space-y-4 rounded-xl border border-[#1E293B] bg-[#0F172A] p-5 shadow-[0_12px_30px_rgba(2,6,23,0.45)]"
+      className="space-y-4 rounded-xl border border-[#D1D5DB] bg-white p-5 shadow-[0_12px_30px_rgba(17,24,39,0.06)]"
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#1E293B] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] pb-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <h2
               id={`provider-heading-${prov.code}`}
-              className="text-lg font-bold text-[#F8FAFC]"
+              className="text-lg font-bold text-[#111827]"
             >
               {prov.name}
             </h2>
-            <span className="rounded border border-[#475569] bg-[#1E293B] px-2 py-0.5 font-mono text-xs font-semibold text-[#F8FAFC]">
+            <span className="rounded border border-[#D1D5DB] bg-[#F9FAFB] px-2 py-0.5 font-mono text-xs font-semibold text-[#111827]">
               {prov.code}
             </span>
             <StatusLabel
@@ -110,9 +110,9 @@ function ProviderSection({
             />
           </div>
 
-          <p className="text-xs text-[#CBD5E1]">
+          <p className="text-xs text-[#4B5563]">
             Services offered:{" "}
-            <span className="font-medium text-[#F8FAFC]">
+            <span className="font-medium text-[#111827]">
               {prov.servicesOffered
                 .map(
                   (s) =>
@@ -134,29 +134,29 @@ function ProviderSection({
 
       {/* Required quota & lifetime metrics */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-lg border border-[#334155] bg-[#1E293B] px-3.5 py-2.5">
-          <p className="text-xs text-[#CBD5E1]">Monthly lead quota</p>
-          <p className="tabular mt-0.5 text-lg font-bold text-[#F8FAFC]">
+        <div className="rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5">
+          <p className="text-xs text-[#4B5563]">Monthly lead quota</p>
+          <p className="tabular mt-0.5 text-lg font-bold text-[#111827]">
             {prov.monthlyQuota}
           </p>
         </div>
-        <div className="rounded-lg border border-[#334155] bg-[#1E293B] px-3.5 py-2.5">
-          <p className="text-xs text-[#CBD5E1]">Total leads received</p>
-          <p className="tabular mt-0.5 text-lg font-bold text-[#F8FAFC]">
+        <div className="rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5">
+          <p className="text-xs text-[#4B5563]">Total leads received</p>
+          <p className="tabular mt-0.5 text-lg font-bold text-[#111827]">
             {prov.totalLeadsReceived}
           </p>
         </div>
         <div
           className={`rounded-lg border px-3.5 py-2.5 ${
             prov.remainingQuota === 0
-              ? "border-[#FBBF24]/40 bg-[#78350F]/45"
-              : "border-[#34D399]/40 bg-[#064E3B]/45"
+              ? "border-[#A15C00]/35 bg-[#FDF6EB]"
+              : "border-[#059669]/35 bg-[#ECFDF5]"
           }`}
         >
-          <p className="text-xs text-[#CBD5E1]">Remaining quota</p>
+          <p className="text-xs text-[#4B5563]">Remaining quota</p>
           <p
             className={`tabular mt-0.5 text-lg font-bold ${
-              prov.remainingQuota === 0 ? "text-[#FDE68A]" : "text-[#6EE7B7]"
+              prov.remainingQuota === 0 ? "text-[#A15C00]" : "text-[#059669]"
             }`}
           >
             {prov.remainingQuota}
@@ -166,13 +166,13 @@ function ProviderSection({
 
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">
+          <h3 className="text-sm font-semibold text-[#111827]">
             Received leads{" "}
-            <span className="tabular font-normal text-[#CBD5E1]">
+            <span className="tabular font-normal text-[#4B5563]">
               ({prov.pagination.totalMatching})
             </span>
           </h3>
-          <span className="tabular font-mono text-xs text-[#CBD5E1]">
+          <span className="tabular font-mono text-xs text-[#4B5563]">
             Period: {prov.quotaPeriod}
           </span>
         </div>
@@ -182,7 +182,7 @@ function ProviderSection({
           rows={prov.leads}
           getRowKey={(lead) => lead.assignmentId}
           getRowClassName={(lead) =>
-            newLeadIds.has(lead.assignmentId) ? "bg-[#134E4A]/55" : ""
+            newLeadIds.has(lead.assignmentId) ? "bg-[#ECFDF5]" : ""
           }
           emptyMessage="No matching leads received for this provider."
         />
@@ -400,8 +400,8 @@ export default function ProviderDashboard() {
   return (
     <div className="space-y-6">
       {/* Live status + filter toolbar */}
-      <div className="space-y-4 rounded-xl border border-[#1E293B] bg-[#0F172A] p-4 shadow-[0_12px_30px_rgba(2,6,23,0.45)] sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E293B] pb-3">
+      <div className="space-y-4 rounded-xl border border-[#D1D5DB] bg-white p-4 shadow-[0_12px_30px_rgba(17,24,39,0.06)] sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-3">
           <div className="flex flex-wrap items-center gap-3">
             <StatusLabel
               tone={isTabVisible ? "success" : "warning"}
@@ -412,7 +412,7 @@ export default function ProviderDashboard() {
               }
             />
             {data?.updatedAt && (
-              <span className="tabular text-xs text-[#CBD5E1]">
+              <span className="tabular text-xs text-[#4B5563]">
                 Last updated: {formatTimeOnly(data.updatedAt)}
               </span>
             )}
@@ -489,7 +489,7 @@ export default function ProviderDashboard() {
       )}
 
       {loading && !data ? (
-        <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-8 text-center text-sm text-[#CBD5E1] shadow-[0_12px_30px_rgba(2,6,23,0.45)]">
+        <div className="rounded-xl border border-[#D1D5DB] bg-white p-8 text-center text-sm text-[#4B5563] shadow-[0_12px_30px_rgba(17,24,39,0.06)]">
           Loading provider dispatch desk from MongoDB...
         </div>
       ) : (
@@ -497,13 +497,13 @@ export default function ProviderDashboard() {
           {/* Compact summary of all 8 providers with 10-slot capacity meters */}
           <section
             aria-label="All eight providers summary"
-            className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-4 shadow-[0_12px_30px_rgba(2,6,23,0.45)] sm:p-5"
+            className="rounded-xl border border-[#D1D5DB] bg-white p-4 shadow-[0_12px_30px_rgba(17,24,39,0.06)] sm:p-5"
           >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-[#F8FAFC]">
+              <h2 className="text-base font-bold text-[#111827]">
                 Provider capacity overview (8)
               </h2>
-              <p className="text-xs text-[#CBD5E1]">
+              <p className="text-xs text-[#4B5563]">
                 Select a provider to inspect its leads, or toggle Show all 8.
               </p>
             </div>
@@ -520,16 +520,16 @@ export default function ProviderDashboard() {
                       setShowAll(false);
                     }}
                     aria-pressed={isSelected}
-                    className={`flex flex-col items-start gap-2 rounded-lg p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14B8A6] ${
+                    className={`flex flex-col items-start gap-2 rounded-lg p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669] ${
                       isSelected
-                        ? "border-2 border-[#14B8A6] bg-[#134E4A]"
-                        : "border border-[#334155] bg-[#1E293B] hover:border-[#475569] hover:bg-[#334155]/70"
+                        ? "border-2 border-[#059669] bg-[#ECFDF5]"
+                        : "border border-[#D1D5DB] bg-[#F9FAFB] hover:border-[#9CA3AF] hover:bg-white"
                     }`}
                   >
                     <div className="flex w-full items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-[#F8FAFC]">
+                      <span className="text-sm font-bold text-[#111827]">
                         {prov.name}{" "}
-                        <span className="font-mono text-xs font-medium text-[#CBD5E1]">
+                        <span className="font-mono text-xs font-medium text-[#4B5563]">
                           ({prov.code})
                         </span>
                       </span>
@@ -539,7 +539,7 @@ export default function ProviderDashboard() {
                       />
                     </div>
 
-                    <p className="text-xs text-[#CBD5E1]">
+                    <p className="text-xs text-[#4B5563]">
                       {prov.servicesOffered.map((s) => s.name).join(", ")}
                     </p>
 
@@ -550,7 +550,7 @@ export default function ProviderDashboard() {
                       compact
                     />
 
-                    <div className="tabular flex w-full items-center justify-between border-t border-[#334155] pt-2 text-xs text-[#CBD5E1]">
+                    <div className="tabular flex w-full items-center justify-between border-t border-[#E5E7EB] pt-2 text-xs text-[#4B5563]">
                       <span>Total: {prov.totalLeadsReceived}</span>
                       <span>Remaining: {prov.remainingQuota}</span>
                     </div>

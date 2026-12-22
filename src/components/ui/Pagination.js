@@ -11,11 +11,11 @@ export default function Pagination({
 
   return (
     <div
-      className={`flex flex-wrap items-center justify-between gap-3 border-t border-[#1E293B] pt-3 text-xs ${className}`}
+      className={`flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] pt-3 text-xs ${className}`}
     >
-      <span className="tabular text-[#CBD5E1]">
-        Page <strong className="text-[#F8FAFC]">{page}</strong> of{" "}
-        <strong className="text-[#F8FAFC]">{totalPages}</strong>
+      <span className="tabular text-[#4B5563]">
+        Page <strong className="text-[#111827]">{page}</strong> of{" "}
+        <strong className="text-[#111827]">{totalPages}</strong>
         {typeof totalItems === "number" ? ` · ${totalItems} total` : ""}
       </span>
 

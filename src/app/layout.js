@@ -29,11 +29,11 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${schibstedGrotesk.variable} ${publicSans.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full flex flex-col bg-[#020617] text-[#F8FAFC]">
+      <body className="relative min-h-full flex flex-col bg-[#EEF1F5] text-[#111827]">
         {/* Architectural blueprint backdrop fixed behind content */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#020617]"
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#EEF1F5]"
         >
           <Image
             src="/images/dispatch-backdrop.jpg"
@@ -41,7 +41,7 @@ export default function RootLayout({ children }) {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-20 invert"
+            className="object-cover object-center opacity-85"
           />
         </div>
 

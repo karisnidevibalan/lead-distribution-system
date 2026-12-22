@@ -18,11 +18,11 @@ async function TestToolsAuthGate() {
 export default function TestToolsPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="mb-6 rounded-xl border border-[#1E293B] bg-[#0F172A] px-5 py-4 shadow-[0_12px_30px_rgba(2,6,23,0.45)]">
-        <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">
+      <div className="mb-6 rounded-xl border border-[#D1D5DB] bg-white px-5 py-4 shadow-[0_12px_30px_rgba(17,24,39,0.06)]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
           Admin test tools
         </h1>
-        <p className="mt-1 text-sm text-[#CBD5E1]">
+        <p className="mt-1 text-sm text-[#4B5563]">
           Protected dispatch panel for parallel lead generation, payment
           webhooks, provider controls, and recovery retries.
         </p>
@@ -30,7 +30,7 @@ export default function TestToolsPage() {
 
       <Suspense
         fallback={
-          <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-8 text-center text-sm text-[#CBD5E1] shadow-[0_12px_30px_rgba(2,6,23,0.45)]">
+          <div className="rounded-xl border border-[#D1D5DB] bg-white p-8 text-center text-sm text-[#4B5563] shadow-[0_12px_30px_rgba(17,24,39,0.06)]">
             Checking admin session...
           </div>
         }
