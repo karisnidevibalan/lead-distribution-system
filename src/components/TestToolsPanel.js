@@ -256,7 +256,10 @@ export default function TestToolsPanel({ initialAuthenticated }) {
     }
 
     const targetPaymentId =
-      mode === "duplicate" ? lastWebhookEvent.paymentId : selectedPaymentId;
+      mode === "duplicate"
+        ? lastWebhookEvent.paymentId
+        : selectedPaymentId ||
+          (mode === "invalid_signature" ? "000000000000000000000000" : "");
     if (!targetPaymentId) {
       appendLog(
         "Webhooks",
@@ -686,7 +689,7 @@ export default function TestToolsPanel({ initialAuthenticated }) {
             <Button
               variant="danger"
               loading={busyKey === "wh-invalid_signature"}
-              disabled={Boolean(busyKey) || !selectedPaymentId}
+              disabled={Boolean(busyKey)}
               onClick={() => handleWebhookDispatch("invalid_signature")}
             >
               Test invalid signature
