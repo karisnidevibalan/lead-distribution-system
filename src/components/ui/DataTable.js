@@ -7,7 +7,7 @@ export default function DataTable({
 }) {
   if (!rows || rows.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-[#D5DCE6] bg-[#F8FAFC] p-6 text-center text-sm text-[#4A5568]">
+      <div className="rounded-lg border border-dashed border-[#C8D1DF] bg-transparent p-6 text-center text-sm text-[#4A5568]">
         {emptyMessage}
       </div>
     );
@@ -16,10 +16,10 @@ export default function DataTable({
   return (
     <div>
       {/* Desktop / tablet table */}
-      <div className="hidden md:block overflow-x-auto rounded-lg border border-[#D5DCE6] bg-white">
+      <div className="hidden md:block overflow-x-auto rounded-lg border border-[#C8D1DF] bg-transparent">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[#D5DCE6] bg-[#F5F7FA]">
+            <tr className="border-b border-[#C8D1DF] bg-[#14213D]/[0.04]">
               {columns.map((col) => (
                 <th
                   key={col.key}
@@ -40,7 +40,7 @@ export default function DataTable({
               return (
                 <tr
                   key={key}
-                  className={`transition-colors hover:bg-[#F8FAFC] ${extraClass}`}
+                  className={`transition-colors hover:bg-[#14213D]/[0.03] ${extraClass}`}
                 >
                   {columns.map((col) => (
                     <td
@@ -67,7 +67,7 @@ export default function DataTable({
           return (
             <li
               key={key}
-              className={`rounded-lg border border-[#D5DCE6] bg-white p-3 transition-colors ${extraClass}`}
+              className={`rounded-lg border border-[#C8D1DF] bg-transparent p-3 transition-colors ${extraClass}`}
             >
               <dl className="space-y-1.5 text-xs">
                 {columns.map((col) => (

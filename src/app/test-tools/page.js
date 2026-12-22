@@ -18,7 +18,7 @@ async function TestToolsAuthGate() {
 export default function TestToolsPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="mb-6 rounded-xl border border-[#D5DCE6] bg-white px-5 py-4">
+      <div className="mb-6 rounded-xl border border-[#C8D1DF] bg-transparent px-5 py-4">
         <h1 className="text-2xl font-bold tracking-tight text-[#14213D]">
           Admin test tools
         </h1>
@@ -30,7 +30,7 @@ export default function TestToolsPage() {
 
       <Suspense
         fallback={
-          <div className="rounded-xl border border-[#D5DCE6] bg-white p-8 text-center text-sm text-[#4A5568]">
+          <div className="rounded-xl border border-[#C8D1DF] bg-transparent p-8 text-center text-sm text-[#4A5568]">
             Checking admin session...
           </div>
         }

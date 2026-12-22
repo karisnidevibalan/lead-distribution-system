@@ -5,7 +5,7 @@ import StatusLabel from "@/components/ui/StatusLabel";
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-      <div className="rounded-xl border border-[#D5DCE6] bg-white p-6 sm:p-8">
+      <div className="rounded-xl border border-[#C8D1DF] bg-transparent p-6 sm:p-8">
         <div className="grid items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <StatusLabel tone="info" label="Dispatch desk" />
@@ -20,7 +20,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-lg border border-[#D5DCE6] bg-[#EEF1F5] lg:col-span-5">
+          <div className="overflow-hidden rounded-lg border border-[#C8D1DF] bg-transparent lg:col-span-5">
             <Image
               src="/images/dispatch-hub.jpg"
               alt="Central service dispatch hub routing customer requests to local service providers"
@@ -35,7 +35,7 @@ export default function Home() {
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <Link
             href="/request-service"
-            className="group rounded-lg border border-[#D5DCE6] bg-white p-4 transition-colors hover:border-[#2747D9] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2747D9]"
+            className="group rounded-lg border border-[#C8D1DF] bg-transparent p-4 transition-colors hover:border-[#2747D9] hover:bg-[#14213D]/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2747D9]"
           >
             <h2 className="text-base font-semibold text-[#14213D] group-hover:text-[#2747D9]">
               Request service
@@ -47,7 +47,7 @@ export default function Home() {
 
           <Link
             href="/dashboard"
-            className="group rounded-lg border border-[#D5DCE6] bg-white p-4 transition-colors hover:border-[#2747D9] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2747D9]"
+            className="group rounded-lg border border-[#C8D1DF] bg-transparent p-4 transition-colors hover:border-[#2747D9] hover:bg-[#14213D]/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2747D9]"
           >
             <h2 className="text-base font-semibold text-[#14213D] group-hover:text-[#2747D9]">
               Provider dashboard
@@ -59,7 +59,7 @@ export default function Home() {
 
           <Link
             href="/test-tools"
-            className="group rounded-lg border border-[#D5DCE6] bg-white p-4 transition-colors hover:border-[#2747D9] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2747D9]"
+            className="group rounded-lg border border-[#C8D1DF] bg-transparent p-4 transition-colors hover:border-[#2747D9] hover:bg-[#14213D]/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2747D9]"
           >
             <h2 className="text-base font-semibold text-[#14213D] group-hover:text-[#2747D9]">
               Test tools

@@ -67,7 +67,7 @@ function ProviderSection({
         key: "serviceName",
         label: "Service type",
         render: (lead) => (
-          <span className="inline-block rounded border border-[#D5DCE6] bg-[#F5F7FA] px-2 py-0.5 text-xs font-medium text-[#14213D] whitespace-nowrap">
+          <span className="inline-block rounded border border-[#C8D1DF] bg-transparent px-2 py-0.5 text-xs font-medium text-[#14213D] whitespace-nowrap">
             {lead.serviceName}
           </span>
         ),
@@ -90,7 +90,7 @@ function ProviderSection({
   return (
     <section
       aria-labelledby={`provider-heading-${prov.code}`}
-      className="space-y-4 rounded-xl border border-[#D5DCE6] bg-white p-5"
+      className="space-y-4 rounded-xl border border-[#C8D1DF] bg-transparent p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E6EBF2] pb-4">
         <div className="space-y-1.5">
@@ -101,7 +101,7 @@ function ProviderSection({
             >
               {prov.name}
             </h2>
-            <span className="rounded border border-[#D5DCE6] bg-[#F5F7FA] px-2 py-0.5 font-mono text-xs font-semibold text-[#14213D]">
+            <span className="rounded border border-[#C8D1DF] bg-transparent px-2 py-0.5 font-mono text-xs font-semibold text-[#14213D]">
               {prov.code}
             </span>
             <StatusLabel
@@ -134,13 +134,13 @@ function ProviderSection({
 
       {/* Required quota & lifetime metrics */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-lg border border-[#E6EBF2] bg-[#F8FAFC] px-3.5 py-2.5">
+        <div className="rounded-lg border border-[#C8D1DF] bg-transparent px-3.5 py-2.5">
           <p className="text-xs text-[#4A5568]">Monthly lead quota</p>
           <p className="tabular mt-0.5 text-lg font-bold text-[#14213D]">
             {prov.monthlyQuota}
           </p>
         </div>
-        <div className="rounded-lg border border-[#E6EBF2] bg-[#F8FAFC] px-3.5 py-2.5">
+        <div className="rounded-lg border border-[#C8D1DF] bg-transparent px-3.5 py-2.5">
           <p className="text-xs text-[#4A5568]">Total leads received</p>
           <p className="tabular mt-0.5 text-lg font-bold text-[#14213D]">
             {prov.totalLeadsReceived}
@@ -149,8 +149,8 @@ function ProviderSection({
         <div
           className={`rounded-lg border px-3.5 py-2.5 ${
             prov.remainingQuota === 0
-              ? "border-[#EAD0A8] bg-[#FDF6EB]"
-              : "border-[#B7DFCB] bg-[#ECF8F1]"
+              ? "border-[#A15C00]/35 bg-[#A15C00]/[0.08]"
+              : "border-[#16794C]/35 bg-[#16794C]/[0.08]"
           }`}
         >
           <p className="text-xs text-[#2E3A52]">Remaining quota</p>
@@ -182,7 +182,7 @@ function ProviderSection({
           rows={prov.leads}
           getRowKey={(lead) => lead.assignmentId}
           getRowClassName={(lead) =>
-            newLeadIds.has(lead.assignmentId) ? "bg-[#EFF3FE]" : ""
+            newLeadIds.has(lead.assignmentId) ? "bg-[#2747D9]/[0.08]" : ""
           }
           emptyMessage="No matching leads received for this provider."
         />
@@ -400,7 +400,7 @@ export default function ProviderDashboard() {
   return (
     <div className="space-y-6">
       {/* Live status + filter toolbar */}
-      <div className="space-y-4 rounded-xl border border-[#D5DCE6] bg-white p-4 sm:p-5">
+      <div className="space-y-4 rounded-xl border border-[#C8D1DF] bg-transparent p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6EBF2] pb-3">
           <div className="flex flex-wrap items-center gap-3">
             <StatusLabel
@@ -489,7 +489,7 @@ export default function ProviderDashboard() {
       )}
 
       {loading && !data ? (
-        <div className="rounded-xl border border-[#D5DCE6] bg-white p-8 text-center text-sm text-[#4A5568]">
+        <div className="rounded-xl border border-[#C8D1DF] bg-transparent p-8 text-center text-sm text-[#4A5568]">
           Loading provider dispatch desk from MongoDB...
         </div>
       ) : (
@@ -497,7 +497,7 @@ export default function ProviderDashboard() {
           {/* Compact summary of all 8 providers with 10-slot capacity meters */}
           <section
             aria-label="All eight providers summary"
-            className="rounded-xl border border-[#D5DCE6] bg-white p-4 sm:p-5"
+            className="rounded-xl border border-[#C8D1DF] bg-transparent p-4 sm:p-5"
           >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold text-[#14213D]">
@@ -522,8 +522,8 @@ export default function ProviderDashboard() {
                     aria-pressed={isSelected}
                     className={`flex flex-col items-start gap-2 rounded-lg border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2747D9] ${
                       isSelected
-                        ? "border-[#2747D9] bg-[#EFF3FE]"
-                        : "border-[#D5DCE6] bg-white hover:bg-[#F8FAFC]"
+                        ? "border-[#2747D9] bg-[#2747D9]/[0.08]"
+                        : "border-[#C8D1DF] bg-transparent hover:bg-[#14213D]/[0.03]"
                     }`}
                   >
                     <div className="flex w-full items-center justify-between gap-2">

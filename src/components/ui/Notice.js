@@ -1,8 +1,8 @@
 const NOTICE_STYLES = {
-  info: "border-[#C2CEF8] bg-[#EFF3FE] text-[#14213D]",
-  success: "border-[#B7DFCB] bg-[#ECF8F1] text-[#14213D]",
-  warning: "border-[#EAD0A8] bg-[#FDF6EB] text-[#14213D]",
-  error: "border-[#F1C5C1] bg-[#FDF2F2] text-[#14213D]",
+  info: "border-[#2747D9]/35 bg-[#2747D9]/[0.07] text-[#14213D]",
+  success: "border-[#16794C]/35 bg-[#16794C]/[0.08] text-[#14213D]",
+  warning: "border-[#A15C00]/35 bg-[#A15C00]/[0.08] text-[#14213D]",
+  error: "border-[#B42318]/35 bg-[#B42318]/[0.08] text-[#14213D]",
 };
 
 const ICON_COLORS = {

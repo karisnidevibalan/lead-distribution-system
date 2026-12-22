@@ -1,8 +1,8 @@
 export function getControlClassName(hasError) {
-  return `w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#14213D] placeholder:text-[#6B778C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2747D9] ${
+  return `w-full rounded-lg border bg-transparent px-3 py-2 text-sm text-[#14213D] placeholder:text-[#6B778C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2747D9] ${
     hasError
       ? "border-[#B42318] focus-visible:outline-[#B42318]"
-      : "border-[#D5DCE6] hover:border-[#9AA6B8]"
+      : "border-[#C8D1DF] hover:border-[#8D9BB0]"
   }`;
 }
 

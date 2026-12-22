@@ -4,7 +4,7 @@ const VARIANT_CLASSES = {
   primary:
     "bg-[#2747D9] text-white border border-[#2747D9] hover:bg-[#1E3AC0] disabled:bg-[#93A5F0] disabled:border-[#93A5F0]",
   secondary:
-    "bg-white text-[#14213D] border border-[#D5DCE6] hover:bg-[#F5F7FA] disabled:text-[#7A869A] disabled:bg-[#F5F7FA]",
+    "bg-transparent text-[#14213D] border border-[#C8D1DF] hover:bg-[#14213D]/[0.05] disabled:text-[#7A869A] disabled:bg-transparent",
   danger:
     "bg-[#B42318] text-white border border-[#B42318] hover:bg-[#931C13] disabled:bg-[#DF9B96] disabled:border-[#DF9B96]",
   ghost:

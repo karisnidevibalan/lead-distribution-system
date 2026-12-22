@@ -101,7 +101,7 @@ export default function RequestServiceForm() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-5 rounded-xl border border-[#D5DCE6] bg-white p-5 sm:p-6"
+        className="space-y-5 rounded-xl border border-[#C8D1DF] bg-transparent p-5 sm:p-6"
       >
         <Field
           id="customerName"
@@ -203,10 +203,10 @@ export default function RequestServiceForm() {
                   htmlFor={`service-${opt.code}`}
                   className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#2747D9] ${
                     selected
-                      ? "border-[#2747D9] bg-[#EFF3FE]"
+                      ? "border-[#2747D9] bg-[#2747D9]/[0.08]"
                       : fieldErrors.serviceCode
-                        ? "border-[#B42318] bg-white hover:bg-[#F8FAFC]"
-                        : "border-[#D5DCE6] bg-white hover:border-[#9AA6B8] hover:bg-[#F8FAFC]"
+                        ? "border-[#B42318] bg-transparent hover:bg-[#14213D]/[0.03]"
+                        : "border-[#C8D1DF] bg-transparent hover:border-[#8D9BB0] hover:bg-[#14213D]/[0.03]"
                   }`}
                 >
                   <input
