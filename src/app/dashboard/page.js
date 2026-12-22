@@ -1,19 +1,18 @@
 import ProviderDashboard from "@/components/ProviderDashboard";
 
 export const metadata = {
-  title: "Provider Dashboard — Prowider",
+  title: "Provider dashboard — Prowider",
 };
 
 export default function DashboardPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
-          Provider Dashboard
+        <h1 className="text-2xl font-bold tracking-tight text-[#14213D]">
+          Provider dispatch desk
         </h1>
-        <p className="mt-1 text-sm text-zinc-600">
-          Live view of all 8 service providers, monthly quotas, lifetime lead
-          counts, and assigned leads from MongoDB.
+        <p className="mt-1 text-sm text-[#4A5568]">
+          Live capacity and assigned leads across all eight service providers.
         </p>
       </div>
 
