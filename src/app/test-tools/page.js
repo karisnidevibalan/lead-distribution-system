@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import TestToolsPanel from "@/components/TestToolsPanel";
 
@@ -7,6 +8,9 @@ export const metadata = {
 };
 
 async function TestToolsAuthGate() {
+  // Tell Next.js 16 Cache Components to defer until a live request arrives
+  // before reading cookies() and checking token expiry via Date.now().
+  await connection();
   const authenticated = await isAdminAuthenticated();
   return <TestToolsPanel initialAuthenticated={authenticated} />;
 }
