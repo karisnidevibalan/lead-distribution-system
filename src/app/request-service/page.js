@@ -1,3 +1,4 @@
+import Image from "next/image";
 import RequestServiceForm from "@/components/RequestServiceForm";
 
 export const metadata = {
@@ -7,14 +8,26 @@ export const metadata = {
 export default function RequestServicePage() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-[#14213D]">
-          Request a service
-        </h1>
-        <p className="mt-1 text-sm text-[#4A5568]">
-          Share your requirement below and our dispatch desk will route it to
-          eligible providers.
-        </p>
+      <div className="mb-6 flex flex-col gap-4 rounded-xl border border-[#D5DCE6] bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-[#14213D]">
+            Request a service
+          </h1>
+          <p className="mt-1 text-sm text-[#4A5568]">
+            Share your requirement below and our dispatch desk will route it to
+            eligible providers.
+          </p>
+        </div>
+
+        <div className="shrink-0 overflow-hidden rounded-lg border border-[#D5DCE6] bg-[#EEF1F5] sm:w-44">
+          <Image
+            src="/images/dispatch-hub.jpg"
+            alt="Service dispatch routing illustration"
+            width={1376}
+            height={768}
+            className="h-24 w-full object-cover sm:h-24"
+          />
+        </div>
       </div>
 
       <RequestServiceForm />

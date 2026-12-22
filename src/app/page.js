@@ -1,20 +1,36 @@
+import Image from "next/image";
 import Link from "next/link";
 import StatusLabel from "@/components/ui/StatusLabel";
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
+    <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="rounded-xl border border-[#D5DCE6] bg-white p-6 sm:p-8">
-        <StatusLabel tone="info" label="Dispatch desk" />
+        <div className="grid items-center gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <StatusLabel tone="info" label="Dispatch desk" />
 
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#14213D] sm:text-3xl">
-          Prowider Lead Distribution System
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4A5568]">
-          Submit customer service enquiries, monitor live provider capacity and
-          lead delivery across all eight providers, or verify concurrency,
-          payment webhooks, and retries.
-        </p>
+            <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#14213D] sm:text-3xl">
+              Prowider Lead Distribution System
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-[#4A5568]">
+              Submit customer service enquiries, monitor live provider capacity
+              and lead delivery across all eight providers, or verify
+              concurrency, payment webhooks, and retries.
+            </p>
+          </div>
+
+          <div className="overflow-hidden rounded-lg border border-[#D5DCE6] bg-[#EEF1F5] lg:col-span-5">
+            <Image
+              src="/images/dispatch-hub.jpg"
+              alt="Central service dispatch hub routing customer requests to local service providers"
+              width={1376}
+              height={768}
+              priority
+              className="h-auto w-full object-cover"
+            />
+          </div>
+        </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <Link

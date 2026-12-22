@@ -18,7 +18,7 @@ async function TestToolsAuthGate() {
 export default function TestToolsPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="mb-6">
+      <div className="mb-6 rounded-xl border border-[#D5DCE6] bg-white px-5 py-4">
         <h1 className="text-2xl font-bold tracking-tight text-[#14213D]">
           Admin test tools
         </h1>
