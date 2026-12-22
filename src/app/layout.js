@@ -29,7 +29,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${schibstedGrotesk.variable} ${publicSans.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full flex flex-col bg-[#EEF1F5] text-[#14213D]">
+      <body className="relative min-h-full flex flex-col bg-[#EEF1F5] text-[#0B132B]">
         {/* Architectural blueprint backdrop fixed behind content; white surfaces keep text contrast crisp */}
         <div
           aria-hidden="true"

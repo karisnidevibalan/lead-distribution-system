@@ -101,7 +101,7 @@ export default function RequestServiceForm() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-5 rounded-xl border border-[#C8D1DF] bg-transparent p-5 sm:p-6"
+        className="space-y-5 rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)] sm:p-6"
       >
         <Field
           id="customerName"
@@ -177,7 +177,7 @@ export default function RequestServiceForm() {
           className="space-y-2"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <legend className="text-sm font-medium text-[#14213D]">
+            <legend className="text-sm font-medium text-[#0B132B]">
               Service type
               <span className="ml-1 text-[#B42318]" aria-hidden="true">
                 *
@@ -201,12 +201,12 @@ export default function RequestServiceForm() {
                 <label
                   key={opt.code}
                   htmlFor={`service-${opt.code}`}
-                  className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#2747D9] ${
+                  className={`flex cursor-pointer items-start gap-3 rounded-lg p-3.5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#2563EB] ${
                     selected
-                      ? "border-[#2747D9] bg-[#2747D9]/[0.08]"
+                      ? "border-2 border-[#2563EB] bg-[#EFF6FF]"
                       : fieldErrors.serviceCode
-                        ? "border-[#B42318] bg-transparent hover:bg-[#14213D]/[0.03]"
-                        : "border-[#C8D1DF] bg-transparent hover:border-[#8D9BB0] hover:bg-[#14213D]/[0.03]"
+                        ? "border border-[#B42318] bg-[#F8FAFC] hover:bg-white"
+                        : "border border-[#94A3B8] bg-[#F8FAFC] hover:border-[#64748B] hover:bg-white"
                   }`}
                 >
                   <input
@@ -216,13 +216,13 @@ export default function RequestServiceForm() {
                     value={opt.code}
                     checked={selected}
                     onChange={handleChange}
-                    className="mt-0.5 h-4 w-4 accent-[#2747D9]"
+                    className="mt-0.5 h-4 w-4 accent-[#2563EB]"
                   />
                   <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-[#14213D]">
+                    <span className="block text-sm font-semibold text-[#0B132B]">
                       {opt.label}
                     </span>
-                    <span className="mt-0.5 block text-xs text-[#4A5568]">
+                    <span className="mt-0.5 block text-xs text-[#334155]">
                       {SERVICE_DESCRIPTIONS[opt.code]}
                     </span>
                   </span>

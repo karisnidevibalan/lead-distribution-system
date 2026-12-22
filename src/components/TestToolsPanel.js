@@ -392,11 +392,11 @@ export default function TestToolsPanel({ initialAuthenticated }) {
 
   if (!authenticated) {
     return (
-      <div className="mx-auto max-w-md rounded-xl border border-[#C8D1DF] bg-transparent p-6">
-        <h2 className="text-lg font-bold text-[#14213D]">
+      <div className="mx-auto max-w-md rounded-xl border border-[#CBD5E1] bg-white p-6 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
+        <h2 className="text-lg font-bold text-[#0B132B]">
           Admin sign in required
         </h2>
-        <p className="mt-1 text-xs leading-5 text-[#4A5568]">
+        <p className="mt-1 text-xs leading-5 text-[#334155]">
           Enter the admin password configured in your server environment to
           unlock testing tools and subscription endpoints.
         </p>
@@ -437,7 +437,7 @@ export default function TestToolsPanel({ initialAuthenticated }) {
     {
       key: "time",
       label: "Time",
-      cellClassName: "tabular font-mono whitespace-nowrap text-[#4A5568]",
+      cellClassName: "tabular font-mono whitespace-nowrap text-[#334155]",
       render: (row) => formatTime(row.time),
     },
     {
@@ -457,18 +457,18 @@ export default function TestToolsPanel({ initialAuthenticated }) {
     {
       key: "details",
       label: "Details",
-      cellClassName: "text-[#2E3A52]",
+      cellClassName: "text-[#334155]",
     },
   ];
 
   return (
     <div className="space-y-6">
       {/* Top status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#C8D1DF] bg-transparent p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#CBD5E1] bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
         <div className="flex flex-wrap items-center gap-3">
           <StatusLabel tone="success" label="Admin session active" />
           {state?.fetchedAt && (
-            <span className="tabular text-xs text-[#4A5568]">
+            <span className="tabular text-xs text-[#334155]">
               State synced: {formatTime(state.fetchedAt)}
             </span>
           )}
@@ -503,10 +503,10 @@ export default function TestToolsPanel({ initialAuthenticated }) {
       {/* 4 Grouped Action Sections */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* 1. Leads */}
-        <section className="space-y-4 rounded-xl border border-[#C8D1DF] bg-transparent p-5">
-          <div className="border-b border-[#E6EBF2] pb-3">
-            <h2 className="text-base font-bold text-[#14213D]">1. Leads</h2>
-            <p className="mt-0.5 text-xs text-[#4A5568]">
+        <section className="space-y-4 rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
+          <div className="border-b border-[#E2E8F0] pb-3">
+            <h2 className="text-base font-bold text-[#0B132B]">1. Leads</h2>
+            <p className="mt-0.5 text-xs text-[#334155]">
               Send single or real parallel HTTP bursts with unique 10-digit
               mobiles.
             </p>
@@ -555,10 +555,10 @@ export default function TestToolsPanel({ initialAuthenticated }) {
         </section>
 
         {/* 2. Payments */}
-        <section className="space-y-4 rounded-xl border border-[#C8D1DF] bg-transparent p-5">
-          <div className="border-b border-[#E6EBF2] pb-3">
-            <h2 className="text-base font-bold text-[#14213D]">2. Payments</h2>
-            <p className="mt-0.5 text-xs text-[#4A5568]">
+        <section className="space-y-4 rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
+          <div className="border-b border-[#E2E8F0] pb-3">
+            <h2 className="text-base font-bold text-[#0B132B]">2. Payments</h2>
+            <p className="mt-0.5 text-xs text-[#334155]">
               Creates a PENDING payment record via POST /api/subscribe. Quotas
               only reset when a signed success webhook arrives.
             </p>
@@ -603,16 +603,16 @@ export default function TestToolsPanel({ initialAuthenticated }) {
 
           {recentPayments.length > 0 && (
             <div className="space-y-1.5">
-              <p className="text-xs font-medium text-[#4A5568]">
+              <p className="text-xs font-medium text-[#334155]">
                 Recent payments ({recentPayments.length})
               </p>
-              <ul className="max-h-32 space-y-1 overflow-y-auto rounded-lg border border-[#C8D1DF] bg-transparent p-2 text-xs">
+              <ul className="max-h-32 space-y-1 overflow-y-auto rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-2 text-xs">
                 {recentPayments.slice(0, 6).map((pay) => (
                   <li
                     key={pay.id}
                     className="flex flex-wrap items-center justify-between gap-2"
                   >
-                    <span className="font-mono text-[#14213D]">
+                    <span className="font-mono text-[#0B132B]">
                       {pay.providerCode} · {pay.id.slice(-8)}
                     </span>
                     <StatusLabel
@@ -633,10 +633,10 @@ export default function TestToolsPanel({ initialAuthenticated }) {
         </section>
 
         {/* 3. Webhooks */}
-        <section className="space-y-4 rounded-xl border border-[#C8D1DF] bg-transparent p-5">
-          <div className="border-b border-[#E6EBF2] pb-3">
-            <h2 className="text-base font-bold text-[#14213D]">3. Webhooks</h2>
-            <p className="mt-0.5 text-xs text-[#4A5568]">
+        <section className="space-y-4 rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
+          <div className="border-b border-[#E2E8F0] pb-3">
+            <h2 className="text-base font-bold text-[#0B132B]">3. Webhooks</h2>
+            <p className="mt-0.5 text-xs text-[#334155]">
               Server signs test payloads with WEBHOOK_SECRET (never exposed to
               the browser) and calls POST /api/webhook/payment-success.
             </p>
@@ -697,9 +697,9 @@ export default function TestToolsPanel({ initialAuthenticated }) {
           </div>
 
           {lastWebhookEvent && (
-            <p className="font-mono text-xs text-[#4A5568]">
+            <p className="font-mono text-xs text-[#334155]">
               Last event ready for duplicate replay:{" "}
-              <strong className="text-[#14213D]">
+              <strong className="text-[#0B132B]">
                 {lastWebhookEvent.eventId}
               </strong>
             </p>
@@ -707,23 +707,23 @@ export default function TestToolsPanel({ initialAuthenticated }) {
         </section>
 
         {/* 4. Recovery & Controls */}
-        <section className="space-y-4 rounded-xl border border-[#C8D1DF] bg-transparent p-5">
-          <div className="border-b border-[#E6EBF2] pb-3">
-            <h2 className="text-base font-bold text-[#14213D]">
+        <section className="space-y-4 rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
+          <div className="border-b border-[#E2E8F0] pb-3">
+            <h2 className="text-base font-bold text-[#0B132B]">
               4. Recovery &amp; demo controls
             </h2>
-            <p className="mt-0.5 text-xs text-[#4A5568]">
+            <p className="mt-0.5 text-xs text-[#334155]">
               Toggle simulated email failures, retry pending leads or failed
               notifications without duplicating assignments, or reset demo data.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C8D1DF] bg-transparent p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-3">
             <div>
-              <p className="text-sm font-semibold text-[#14213D]">
+              <p className="text-sm font-semibold text-[#0B132B]">
                 Force email notification failure
               </p>
-              <p className="text-xs text-[#4A5568]">
+              <p className="text-xs text-[#334155]">
                 Stored in MongoDB so lead assignments succeed while emails fail.
               </p>
             </div>
@@ -831,9 +831,9 @@ export default function TestToolsPanel({ initialAuthenticated }) {
       </div>
 
       {/* Action Result Log */}
-      <section className="space-y-3 rounded-xl border border-[#C8D1DF] bg-transparent p-5">
+      <section className="space-y-3 rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-[#14213D]">Action log</h2>
+          <h2 className="text-base font-bold text-[#0B132B]">Action log</h2>
           {actionLog.length > 0 && (
             <Button
               variant="ghost"
@@ -854,13 +854,13 @@ export default function TestToolsPanel({ initialAuthenticated }) {
       </section>
 
       {/* Provider Quotas & Active Toggles */}
-      <section className="space-y-4 rounded-xl border border-[#C8D1DF] bg-transparent p-5">
+      <section className="space-y-4 rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-[#14213D]">
+          <h2 className="text-base font-bold text-[#0B132B]">
             Provider quotas &amp; active controls
           </h2>
           {state?.services && (
-            <p className="tabular font-mono text-xs text-[#4A5568]">
+            <p className="tabular font-mono text-xs text-[#334155]">
               Cursors:{" "}
               {state.services
                 .map((s) => `${s.code}=${s.rotationCursor}`)
@@ -873,18 +873,18 @@ export default function TestToolsPanel({ initialAuthenticated }) {
           {providers.map((prov) => (
             <div
               key={prov.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#D5DCE6] p-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-3"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-bold text-[#14213D]">
+                  <span className="text-sm font-bold text-[#0B132B]">
                     {prov.name} ({prov.code})
                   </span>
                   <StatusLabel
                     tone={prov.isActive ? "success" : "error"}
                     label={prov.isActive ? "Active" : "Inactive"}
                   />
-                  <span className="tabular text-xs text-[#4A5568]">
+                  <span className="tabular text-xs text-[#334155]">
                     Lifetime: {prov.totalLeadsReceived}
                   </span>
                 </div>
@@ -921,13 +921,13 @@ export default function TestToolsPanel({ initialAuthenticated }) {
 
       {/* Pending Lead Allocations + Failed Notifications + Recent Webhook Logs */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="space-y-3 rounded-xl border border-[#C8D1DF] bg-transparent p-5">
-          <h2 className="text-base font-bold text-[#14213D]">
+        <section className="space-y-3 rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
+          <h2 className="text-base font-bold text-[#0B132B]">
             Pending lead allocations ({pendingLeads.length})
           </h2>
 
           {pendingLeads.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-[#C8D1DF] bg-transparent p-4 text-center text-xs text-[#4A5568]">
+            <p className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-4 text-center text-xs text-[#334155]">
               No pending leads in queue.
             </p>
           ) : (
@@ -935,10 +935,10 @@ export default function TestToolsPanel({ initialAuthenticated }) {
               {pendingLeads.map((lead) => (
                 <li
                   key={lead.id}
-                  className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-[#A15C00]/35 bg-[#A15C00]/[0.08] p-3 text-xs"
+                  className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-[#A15C00]/35 bg-[#FDF6EB] p-3 text-xs"
                 >
                   <div className="space-y-1">
-                    <p className="font-semibold text-[#14213D]">
+                    <p className="font-semibold text-[#0B132B]">
                       {lead.customerName} ·{" "}
                       <span className="font-mono">{lead.mobile}</span> (
                       {lead.serviceCode})
@@ -966,14 +966,14 @@ export default function TestToolsPanel({ initialAuthenticated }) {
           )}
         </section>
 
-        <section className="space-y-3 rounded-xl border border-[#C8D1DF] bg-transparent p-5">
-          <h2 className="text-base font-bold text-[#14213D]">
+        <section className="space-y-3 rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
+          <h2 className="text-base font-bold text-[#0B132B]">
             Failed / pending emails ({failedNotifications.length}) &amp; webhook
             logs
           </h2>
 
           {failedNotifications.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-[#C8D1DF] bg-transparent p-3 text-center text-xs text-[#4A5568]">
+            <p className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-3 text-center text-xs text-[#334155]">
               All email notifications delivered.
             </p>
           ) : (
@@ -981,7 +981,7 @@ export default function TestToolsPanel({ initialAuthenticated }) {
               {failedNotifications.map((n) => (
                 <li
                   key={n.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#B42318]/35 bg-[#B42318]/[0.08] px-3 py-2"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#B42318]/35 bg-[#FDF2F2] px-3 py-2"
                 >
                   <span>
                     {n.providerCode} ({n.recipientEmail}) · lead {n.leadMobile}
@@ -997,16 +997,16 @@ export default function TestToolsPanel({ initialAuthenticated }) {
 
           {recentWebhookLogs.length > 0 && (
             <div className="space-y-1.5 pt-2">
-              <p className="text-xs font-semibold text-[#14213D]">
+              <p className="text-xs font-semibold text-[#0B132B]">
                 Recent webhook logs
               </p>
               <ul className="max-h-40 space-y-1.5 overflow-y-auto text-xs">
                 {recentWebhookLogs.slice(0, 8).map((log) => (
                   <li
                     key={log.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#C8D1DF] bg-transparent px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2"
                   >
-                    <span className="text-[#2E3A52]">
+                    <span className="text-[#334155]">
                       {log.eventId ? `${log.eventId}: ` : ""}
                       {log.reason}
                     </span>

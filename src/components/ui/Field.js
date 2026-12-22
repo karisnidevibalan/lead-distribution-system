@@ -1,8 +1,8 @@
 export function getControlClassName(hasError) {
-  return `w-full rounded-lg border bg-transparent px-3 py-2 text-sm text-[#14213D] placeholder:text-[#6B778C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2747D9] ${
+  return `w-full rounded-lg border bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] placeholder:text-[#64748B] transition-colors focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB] ${
     hasError
       ? "border-[#B42318] focus-visible:outline-[#B42318]"
-      : "border-[#C8D1DF] hover:border-[#8D9BB0]"
+      : "border-[#94A3B8] hover:border-[#64748B] focus:border-[#2563EB]"
   }`;
 }
 
@@ -20,7 +20,7 @@ export default function Field({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <label
           htmlFor={id}
-          className="text-sm font-medium text-[#14213D]"
+          className="text-sm font-medium text-[#0B132B]"
         >
           {label}
           {required && (
@@ -43,7 +43,7 @@ export default function Field({
       {children}
 
       {hint && !error && (
-        <p className="text-xs text-[#4A5568]">{hint}</p>
+        <p className="text-xs text-[#334155]">{hint}</p>
       )}
     </div>
   );

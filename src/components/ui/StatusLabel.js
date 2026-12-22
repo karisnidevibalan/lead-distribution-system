@@ -12,11 +12,11 @@ const TONE_MAP = {
     icon: "alert",
   },
   info: {
-    box: "border-[#2747D9]/35 bg-[#2747D9]/[0.08] text-[#2747D9]",
+    box: "border-[#2563EB]/35 bg-[#EFF6FF] text-[#2563EB]",
     icon: "dot",
   },
   neutral: {
-    box: "border-[#C8D1DF] bg-transparent text-[#4A5568]",
+    box: "border-[#CBD5E1] bg-[#F8FAFC] text-[#334155]",
     icon: "minus",
   },
 };

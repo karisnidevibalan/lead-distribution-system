@@ -7,7 +7,7 @@ export default function DataTable({
 }) {
   if (!rows || rows.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-[#C8D1DF] bg-transparent p-6 text-center text-sm text-[#4A5568]">
+      <div className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-6 text-center text-sm text-[#334155]">
         {emptyMessage}
       </div>
     );
@@ -16,15 +16,15 @@ export default function DataTable({
   return (
     <div>
       {/* Desktop / tablet table */}
-      <div className="hidden md:block overflow-x-auto rounded-lg border border-[#C8D1DF] bg-transparent">
+      <div className="hidden md:block overflow-x-auto rounded-lg border border-[#CBD5E1] bg-white">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[#C8D1DF] bg-[#14213D]/[0.04]">
+            <tr className="border-b border-[#CBD5E1] bg-[#F8FAFC]">
               {columns.map((col) => (
                 <th
                   key={col.key}
                   scope="col"
-                  className={`px-3 py-2.5 text-xs font-semibold text-[#14213D] ${
+                  className={`px-3 py-2.5 text-xs font-semibold text-[#0B132B] ${
                     col.headerClassName || ""
                   }`}
                 >
@@ -33,19 +33,19 @@ export default function DataTable({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E6EBF2]">
+          <tbody className="divide-y divide-[#E2E8F0]">
             {rows.map((row, idx) => {
               const key = getRowKey ? getRowKey(row, idx) : idx;
               const extraClass = getRowClassName ? getRowClassName(row) : "";
               return (
                 <tr
                   key={key}
-                  className={`transition-colors hover:bg-[#14213D]/[0.03] ${extraClass}`}
+                  className={`transition-colors hover:bg-[#F8FAFC] ${extraClass}`}
                 >
                   {columns.map((col) => (
                     <td
                       key={col.key}
-                      className={`px-3 py-2.5 align-top text-xs text-[#14213D] ${
+                      className={`px-3 py-2.5 align-top text-xs text-[#0B132B] ${
                         col.cellClassName || ""
                       }`}
                     >
@@ -67,7 +67,7 @@ export default function DataTable({
           return (
             <li
               key={key}
-              className={`rounded-lg border border-[#C8D1DF] bg-transparent p-3 transition-colors ${extraClass}`}
+              className={`rounded-lg border border-[#CBD5E1] bg-white p-3 transition-colors ${extraClass}`}
             >
               <dl className="space-y-1.5 text-xs">
                 {columns.map((col) => (
@@ -75,8 +75,8 @@ export default function DataTable({
                     key={col.key}
                     className="flex flex-wrap items-baseline justify-between gap-2"
                   >
-                    <dt className="font-medium text-[#4A5568]">{col.label}</dt>
-                    <dd className="text-right font-medium text-[#14213D]">
+                    <dt className="font-medium text-[#334155]">{col.label}</dt>
+                    <dd className="text-right font-medium text-[#0B132B]">
                       {col.render ? col.render(row) : row[col.key]}
                     </dd>
                   </div>
