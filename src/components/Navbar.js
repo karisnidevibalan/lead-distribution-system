@@ -13,14 +13,14 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="border-b border-[#CBD5E1] bg-white shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
+    <header className="border-b border-[#1E293B] bg-[#0F172A]/95">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-md text-base font-bold tracking-tight text-[#0B132B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+          className="inline-flex items-center gap-2 rounded-md text-base font-bold tracking-tight text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14B8A6]"
         >
           <svg
-            className="h-5 w-5 text-[#2563EB]"
+            className="h-5 w-5 text-[#14B8A6]"
             viewBox="0 0 20 20"
             fill="none"
             aria-hidden="true"
@@ -79,10 +79,10 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14B8A6] ${
                   active
-                    ? "bg-[#0B132B] text-white"
-                    : "text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0B132B]"
+                    ? "bg-[#14B8A6] text-[#0F172A] font-semibold"
+                    : "text-[#CBD5E1] hover:bg-[#1E293B] hover:text-[#F8FAFC]"
                 }`}
               >
                 {link.label}

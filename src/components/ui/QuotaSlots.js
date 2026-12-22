@@ -8,14 +8,14 @@ export default function QuotaSlots({
   const safeTotal = Math.max(1, total);
   const safeUsed = Math.min(safeTotal, Math.max(0, used));
 
-  let filledColor = "bg-[#2563EB] border-[#2563EB]";
-  let textColor = "text-[#0B132B]";
+  let filledColor = "bg-[#14B8A6] border-[#14B8A6]";
+  let textColor = "text-[#F8FAFC]";
   if (safeUsed >= safeTotal) {
-    filledColor = "bg-[#B42318] border-[#B42318]";
-    textColor = "text-[#B42318]";
+    filledColor = "bg-[#F87171] border-[#F87171]";
+    textColor = "text-[#FCA5A5]";
   } else if (safeUsed >= safeTotal - 2) {
-    filledColor = "bg-[#A15C00] border-[#A15C00]";
-    textColor = "text-[#A15C00]";
+    filledColor = "bg-[#FBBF24] border-[#FBBF24]";
+    textColor = "text-[#FDE68A]";
   }
 
   return (
@@ -39,10 +39,10 @@ export default function QuotaSlots({
               } ${
                 isFilled
                   ? filledColor
-                  : "bg-[#F8FAFC] border-[#CBD5E1]"
+                  : "bg-[#1E293B] border-[#475569]"
               } ${
                 isNewlyFilled
-                  ? "ring-2 ring-[#2563EB] ring-offset-1 motion-reduce:ring-0"
+                  ? "ring-2 ring-[#14B8A6] ring-offset-1 ring-offset-[#0F172A] motion-reduce:ring-0"
                   : ""
               }`}
             />

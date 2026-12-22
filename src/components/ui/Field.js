@@ -1,8 +1,8 @@
 export function getControlClassName(hasError) {
-  return `w-full rounded-lg border bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] placeholder:text-[#64748B] transition-colors focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB] ${
+  return `w-full rounded-lg border bg-[#1E293B] px-3 py-2 text-sm text-[#FFFFFF] placeholder:text-[#94A3B8] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#14B8A6] ${
     hasError
-      ? "border-[#B42318] focus-visible:outline-[#B42318]"
-      : "border-[#94A3B8] hover:border-[#64748B] focus:border-[#2563EB]"
+      ? "border-[#F87171] focus-visible:outline-[#F87171]"
+      : "border-[#475569] hover:border-[#64748B] focus:border-[#14B8A6]"
   }`;
 }
 
@@ -20,11 +20,11 @@ export default function Field({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <label
           htmlFor={id}
-          className="text-sm font-medium text-[#0B132B]"
+          className="text-sm font-medium text-[#F8FAFC]"
         >
           {label}
           {required && (
-            <span className="ml-1 text-[#B42318]" aria-hidden="true">
+            <span className="ml-1 text-[#F87171]" aria-hidden="true">
               *
             </span>
           )}
@@ -33,7 +33,7 @@ export default function Field({
           <p
             id={id ? `${id}-error` : undefined}
             role="alert"
-            className="text-xs font-medium text-[#B42318]"
+            className="text-xs font-medium text-[#FCA5A5]"
           >
             {error}
           </p>
@@ -43,7 +43,7 @@ export default function Field({
       {children}
 
       {hint && !error && (
-        <p className="text-xs text-[#334155]">{hint}</p>
+        <p className="text-xs text-[#CBD5E1]">{hint}</p>
       )}
     </div>
   );

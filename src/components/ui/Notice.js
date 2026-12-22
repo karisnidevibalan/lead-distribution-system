@@ -1,15 +1,15 @@
 const NOTICE_STYLES = {
-  info: "border-[#2563EB]/40 bg-[#EFF6FF] text-[#0B132B]",
-  success: "border-[#16794C]/35 bg-[#ECF8F1] text-[#0B132B]",
-  warning: "border-[#A15C00]/35 bg-[#FDF6EB] text-[#0B132B]",
-  error: "border-[#B42318]/35 bg-[#FDF2F2] text-[#0B132B]",
+  info: "border-[#14B8A6]/45 bg-[#134E4A]/50 text-[#F8FAFC]",
+  success: "border-[#34D399]/40 bg-[#064E3B]/50 text-[#F8FAFC]",
+  warning: "border-[#FBBF24]/40 bg-[#78350F]/40 text-[#F8FAFC]",
+  error: "border-[#F87171]/45 bg-[#7F1D1D]/45 text-[#F8FAFC]",
 };
 
 const ICON_COLORS = {
-  info: "text-[#2563EB]",
-  success: "text-[#16794C]",
-  warning: "text-[#A15C00]",
-  error: "text-[#B42318]",
+  info: "text-[#14B8A6]",
+  success: "text-[#34D399]",
+  warning: "text-[#FBBF24]",
+  error: "text-[#F87171]",
 };
 
 function NoticeIcon({ tone }) {
@@ -65,8 +65,8 @@ export default function Notice({
         <NoticeIcon tone={tone} />
       </div>
       <div className="min-w-0 flex-1 space-y-1">
-        {title && <p className="font-semibold text-[#0B132B]">{title}</p>}
-        {children && <div className="text-xs leading-5 text-[#334155]">{children}</div>}
+        {title && <p className="font-semibold text-[#F8FAFC]">{title}</p>}
+        {children && <div className="text-xs leading-5 text-[#CBD5E1]">{children}</div>}
       </div>
     </div>
   );

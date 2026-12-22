@@ -1,22 +1,22 @@
 const TONE_MAP = {
   success: {
-    box: "border-[#16794C]/35 bg-[#16794C]/[0.08] text-[#16794C]",
+    box: "border-[#34D399]/40 bg-[#064E3B]/60 text-[#6EE7B7]",
     icon: "check",
   },
   warning: {
-    box: "border-[#A15C00]/35 bg-[#A15C00]/[0.08] text-[#A15C00]",
+    box: "border-[#FBBF24]/40 bg-[#78350F]/50 text-[#FDE68A]",
     icon: "clock",
   },
   error: {
-    box: "border-[#B42318]/35 bg-[#B42318]/[0.08] text-[#B42318]",
+    box: "border-[#F87171]/40 bg-[#7F1D1D]/55 text-[#FCA5A5]",
     icon: "alert",
   },
   info: {
-    box: "border-[#2563EB]/35 bg-[#EFF6FF] text-[#2563EB]",
+    box: "border-[#14B8A6]/45 bg-[#134E4A]/70 text-[#5EEAD4]",
     icon: "dot",
   },
   neutral: {
-    box: "border-[#CBD5E1] bg-[#F8FAFC] text-[#334155]",
+    box: "border-[#475569] bg-[#1E293B] text-[#CBD5E1]",
     icon: "minus",
   },
 };
